@@ -48,6 +48,18 @@ const daily = {
 };
 
 describe('logic', () => {
+	it('copes with a device object without alarm, firmware and setting state (v3)', () => {
+		const response = pcsResponse(regs());
+		response.ownedDevice.device = { platformGeneration: 'P00' };
+		const s = L.buildSnapshot({
+			owned: response.ownedDevice,
+			pcsResponse: response,
+			daily,
+			now: L.zonedNow('Europe/Berlin', new Date('2025-12-08T10:00:00Z')),
+		});
+		expect(s).to.include({ id: 'D1', model: 'Switch', firmware: '', lastSync: 0, alarmsEnabled: false, limit: 90 });
+	});
+
 	it('zonedNow returns civil time of the zone', () => {
 		const t = L.zonedNow('Europe/Berlin', new Date('2025-12-08T23:30:00Z'));
 		expect(t).to.deep.equal({ date: '2025-12-09', hour: 0, minute: 30, second: 0, weekday: 1 });
@@ -133,7 +145,9 @@ describe('logic', () => {
 
 		it('parses extra time', () => {
 			const extra = { inOneDay: { duration: 15, isInfinity: false } };
-			expect(L.buildSnapshot({ owned: null, pcsResponse: pcsResponse(regs(), extra), daily, now }).extra).to.equal(15);
+			expect(
+				L.buildSnapshot({ owned: null, pcsResponse: pcsResponse(regs(), extra), daily, now }).extra,
+			).to.equal(15);
 			const inf = { inOneDay: { isInfinity: true } };
 			expect(L.currentExtraTime(pcsResponse(regs(), inf), now)).to.equal(-1);
 			expect(L.currentExtraTime(pcsResponse(regs(), null), now)).to.equal(null);
@@ -172,7 +186,10 @@ describe('logic', () => {
 
 		it('sets and disables bedtime', () => {
 			const alarm = L.withBedtimeAlarm(regs(), now, '21:15');
-			expect(alarm.dailyRegulations.bedtime).to.deep.include({ enabled: true, endingTime: { hour: 21, minute: 15 } });
+			expect(alarm.dailyRegulations.bedtime).to.deep.include({
+				enabled: true,
+				endingTime: { hour: 21, minute: 15 },
+			});
 			const off = L.withBedtimeAlarm(regs(), now, '00:00');
 			expect(off.dailyRegulations.bedtime).to.deep.include({ enabled: false, endingTime: null });
 			expect(() => L.withBedtimeAlarm(regs(), now, '15:59')).to.throw();
@@ -180,7 +197,10 @@ describe('logic', () => {
 			const end = L.withBedtimeEnd(regs(), now, '07:30');
 			expect(end.dailyRegulations.bedtime.startingTime).to.deep.equal({ hour: 7, minute: 30 });
 			const endOff = L.withBedtimeEnd(regs(), now, '00:00');
-			expect(endOff.dailyRegulations.bedtime).to.deep.include({ enabled: false, startingTime: { hour: 6, minute: 0 } });
+			expect(endOff.dailyRegulations.bedtime).to.deep.include({
+				enabled: false,
+				startingTime: { hour: 6, minute: 0 },
+			});
 			expect(() => L.withBedtimeEnd(regs(), now, '09:01')).to.throw();
 			expect(() => L.withBedtimeEnd(regs(), now, '04:59')).to.throw();
 		});
@@ -217,11 +237,17 @@ describe('template helpers', () => {
 		expect(L.isTemplate(null)).to.equal(false);
 		expect(L.isTemplate({ timerMode: 'X', restrictionMode: 'ALARM', dailyRegulations: {} })).to.equal(false);
 		expect(L.isTemplate({ timerMode: 'DAILY', restrictionMode: 'ALARM' })).to.equal(false);
-		expect(L.isTemplate({ timerMode: 'EACH_DAY_OF_THE_WEEK', restrictionMode: 'ALARM', dailyRegulations: {} })).to.equal(false);
+		expect(
+			L.isTemplate({ timerMode: 'EACH_DAY_OF_THE_WEEK', restrictionMode: 'ALARM', dailyRegulations: {} }),
+		).to.equal(false);
 	});
 
 	it('compares templates independent of key order and extra keys', () => {
-		const other = { restrictionMode: 'ALARM', dailyRegulations: { timeToPlayInOneDay: { limitTime: 60, enabled: true } }, timerMode: 'DAILY' };
+		const other = {
+			restrictionMode: 'ALARM',
+			dailyRegulations: { timeToPlayInOneDay: { limitTime: 60, enabled: true } },
+			timerMode: 'DAILY',
+		};
 		expect(L.sameTemplate(regs, other)).to.equal(true);
 		expect(L.sameTemplate(regs, { ...other, restrictionMode: 'FORCED_TERMINATION' })).to.equal(false);
 	});
