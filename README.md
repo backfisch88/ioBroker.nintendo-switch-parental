@@ -107,7 +107,7 @@ Every night shortly after midnight the adapter compares the rules at Nintendo wi
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.1.6 (2026-12-20)
 - (backfisch88) Fix: Nintendo moved the console list and setting to `/v3/`, the adapter now falls back between `/v2/` and `/v3/` on its own
 
 ### 0.1.5 (2026-11-27)
