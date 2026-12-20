@@ -1,8 +1,21 @@
 {
 	"common": {
 		"name": "nintendo-switch-parental",
-		"version": "0.1.6",
+		"version": "0.1.7",
 		"news": {
+			"0.1.7": {
+				"en": "Fix: remaining play time counts the bedtime again with Nintendo's new API",
+				"de": "Fix: Verbleibende Spielzeit berücksichtigt die Schlafenszeit wieder mit Nintendos neuer API",
+				"ru": "Исправление: оставшееся время игры снова учитывает время сна при новом API Nintendo",
+				"pt": "Correção: o tempo de jogo restante volta a considerar a hora de dormir com a nova API da Nintendo",
+				"nl": "Fix: resterende speeltijd houdt weer rekening met bedtijd bij de nieuwe Nintendo-API",
+				"fr": "Correction : le temps de jeu restant tient de nouveau compte de l'heure du coucher avec la nouvelle API Nintendo",
+				"it": "Correzione: il tempo di gioco rimanente tiene di nuovo conto dell'ora di andare a letto con la nuova API Nintendo",
+				"es": "Corrección: el tiempo de juego restante vuelve a tener en cuenta la hora de dormir con la nueva API de Nintendo",
+				"pl": "Poprawka: pozostały czas gry znów uwzględnia porę snu przy nowym API Nintendo",
+				"uk": "Виправлення: залишок ігрового часу знову враховує час сну з новим API Nintendo",
+				"zh-cn": "修复：剩余游戏时间在 Nintendo 新 API 下重新计入就寝时间"
+			},
 			"0.1.6": {
 				"en": "Fix: console list and setting fall back between /v2/ and /v3/ (update_required)",
 				"de": "Fix: Konsolenliste und Einstellung wechseln automatisch zwischen /v2/ und /v3/ (update_required)",
