@@ -1,8 +1,21 @@
 {
 	"common": {
 		"name": "nintendo-switch-parental",
-		"version": "0.1.5",
+		"version": "0.1.6",
 		"news": {
+			"0.1.6": {
+				"en": "Fix: console list and setting fall back between /v2/ and /v3/ (update_required)",
+				"de": "Fix: Konsolenliste und Einstellung wechseln automatisch zwischen /v2/ und /v3/ (update_required)",
+				"ru": "Исправление: список консолей и настройки автоматически переключаются между /v2/ и /v3/ (update_required)",
+				"pt": "Correção: lista de consolas e definição alternam entre /v2/ e /v3/ (update_required)",
+				"nl": "Fix: consolelijst en instelling wisselen automatisch tussen /v2/ en /v3/ (update_required)",
+				"fr": "Correction : la liste des consoles et le réglage basculent entre /v2/ et /v3/ (update_required)",
+				"it": "Correzione: elenco console e impostazione passano da /v2/ a /v3/ (update_required)",
+				"es": "Corrección: la lista de consolas y el ajuste alternan entre /v2/ y /v3/ (update_required)",
+				"pl": "Poprawka: lista konsol i ustawienie przełączają się między /v2/ a /v3/ (update_required)",
+				"uk": "Виправлення: список консолей і налаштування перемикаються між /v2/ та /v3/ (update_required)",
+				"zh-cn": "修复：主机列表和设置在 /v2/ 与 /v3/ 之间自动切换（update_required）"
+			},
 			"0.1.5": {
 				"en": "Fix: Nintendo app version 2.7.0 (update_required); new state lastUpdate",
 				"de": "Fix: Nintendo App-Version 2.7.0 (update_required); neuer State lastUpdate",
