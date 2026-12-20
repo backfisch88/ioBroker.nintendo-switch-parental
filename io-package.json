@@ -1,8 +1,21 @@
 {
 	"common": {
 		"name": "nintendo-switch-parental",
-		"version": "0.1.7",
+		"version": "0.1.8",
 		"news": {
+			"0.1.8": {
+				"en": "Maintenance: shortened the news list",
+				"de": "Wartung: News-Liste gekürzt",
+				"ru": "Обслуживание: сокращён список новостей",
+				"pt": "Manutenção: lista de novidades reduzida",
+				"nl": "Onderhoud: nieuwslijst ingekort",
+				"fr": "Maintenance : liste des nouveautés raccourcie",
+				"it": "Manutenzione: elenco delle novità ridotto",
+				"es": "Mantenimiento: lista de novedades acortada",
+				"pl": "Konserwacja: skrócono listę nowości",
+				"uk": "Обслуговування: скорочено список новин",
+				"zh-cn": "维护：精简更新说明列表"
+			},
 			"0.1.7": {
 				"en": "Fix: remaining play time counts the bedtime again with Nintendo's new API",
 				"de": "Fix: Verbleibende Spielzeit berücksichtigt die Schlafenszeit wieder mit Nintendos neuer API",
@@ -80,58 +93,6 @@
 				"pl": "Poprawka: dodatkowy czas powyżej 60 minut jest wysyłany etapami",
 				"uk": "Виправлення: додатковий час понад 60 хвилин надсилається частинами",
 				"zh-cn": "修复:超过 60 分钟的额外时间分步发送"
-			},
-			"0.1.0": {
-				"en": "New: template with nightly restore, pause today",
-				"de": "Neu: Vorlage mit nächtlichem Zurücksetzen, heute pausieren",
-				"ru": "Новое: шаблон с ночным восстановлением, пауза на сегодня",
-				"pt": "Novo: modelo com restauração noturna, pausar hoje",
-				"nl": "Nieuw: sjabloon met nachtelijk herstel, vandaag pauzeren",
-				"fr": "Nouveau : modèle avec restauration nocturne, pause pour aujourd’hui",
-				"it": "Novità: modello con ripristino notturno, pausa per oggi",
-				"es": "Nuevo: plantilla con restauración nocturna, pausar hoy",
-				"pl": "Nowość: szablon z nocnym przywracaniem, pauza na dziś",
-				"uk": "Нове: шаблон із нічним відновленням, пауза на сьогодні",
-				"zh-cn": "新增:模板及夜间恢复、今日暂停"
-			},
-			"0.0.3": {
-				"en": "Fix: admin dependency raised to 7.6.20",
-				"de": "Fix: Admin-Abhängigkeit auf 7.6.20 erhöht",
-				"ru": "Исправление: зависимость admin повышена до 7.6.20",
-				"pt": "Correção: dependência do admin elevada para 7.6.20",
-				"nl": "Fix: admin-afhankelijkheid verhoogd naar 7.6.20",
-				"fr": "Correction : dépendance admin relevée à 7.6.20",
-				"it": "Correzione: dipendenza admin aumentata a 7.6.20",
-				"es": "Corrección: dependencia de admin elevada a 7.6.20",
-				"pl": "Poprawka: zależność admin podniesiona do 7.6.20",
-				"uk": "Виправлення: залежність admin підвищено до 7.6.20",
-				"zh-cn": "修复:admin 依赖提升至 7.6.20"
-			},
-			"0.0.2": {
-				"en": "test release (npm publishing)",
-				"de": "Testrelease (npm-Veröffentlichung)",
-				"ru": "Тестовый релиз (публикация в npm)",
-				"pt": "versão de teste (publicação no npm)",
-				"nl": "testrelease (npm-publicatie)",
-				"fr": "version de test (publication npm)",
-				"it": "versione di test (pubblicazione npm)",
-				"es": "versión de prueba (publicación en npm)",
-				"pl": "wersja testowa (publikacja w npm)",
-				"uk": "тестовий реліз (публікація в npm)",
-				"zh-cn": "测试版本(npm 发布)"
-			},
-			"0.0.1": {
-				"en": "initial release",
-				"de": "Erstveröffentlichung",
-				"ru": "Начальная версия",
-				"pt": "lançamento inicial",
-				"nl": "Eerste uitgave",
-				"fr": "Première version",
-				"it": "Versione iniziale",
-				"es": "Versión inicial",
-				"pl": "Pierwsze wydanie",
-				"uk": "Початкова версія",
-				"zh-cn": "首次出版"
 			}
 		},
 		"titleLang": {

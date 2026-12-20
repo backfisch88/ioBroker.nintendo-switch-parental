@@ -107,6 +107,9 @@ Every night shortly after midnight the adapter compares the rules at Nintendo wi
 
 ## Changelog
 
+### 0.1.8 (2026-12-20)
+- (backfisch88) Change: shortened the news list in `io-package.json`
+
 ### 0.1.7 (2026-12-20)
 - (backfisch88) Fix: `timeRemaining` counts the bedtime again when Nintendo's `/v3/` console list does not report the alarm setting
 
