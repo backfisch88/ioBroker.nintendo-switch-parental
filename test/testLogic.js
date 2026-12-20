@@ -60,6 +60,22 @@ describe('logic', () => {
 		expect(s).to.include({ id: 'D1', model: 'Switch', firmware: '', lastSync: 0, alarmsEnabled: false, limit: 90 });
 	});
 
+	it('counts the bedtime when the alarm setting is missing (v3), not when it is hidden', () => {
+		const snapshot = device => {
+			const response = pcsResponse(regs());
+			response.ownedDevice.device = device;
+			return L.buildSnapshot({
+				owned: response.ownedDevice,
+				pcsResponse: response,
+				daily,
+				now: L.zonedNow('Europe/Berlin', new Date('2025-12-08T18:30:00Z')),
+			});
+		};
+		expect(snapshot({ platformGeneration: 'P00' })).to.include({ alarmsEnabled: false, remaining: 30 });
+		expect(snapshot({ alarmSetting: { visibility: 'HIDDEN' } })).to.include({ alarmsEnabled: false, remaining: 50 });
+		expect(snapshot({ alarmSetting: { visibility: 'VISIBLE' } })).to.include({ alarmsEnabled: true, remaining: 30 });
+	});
+
 	it('zonedNow returns civil time of the zone', () => {
 		const t = L.zonedNow('Europe/Berlin', new Date('2025-12-08T23:30:00Z'));
 		expect(t).to.deep.equal({ date: '2025-12-09', hour: 0, minute: 30, second: 0, weekday: 1 });
