@@ -107,6 +107,9 @@ Every night shortly after midnight the adapter compares the rules at Nintendo wi
 
 ## Changelog
 
+### **WORK IN PROGRESS**
+- (backfisch88) Change: the log shows the reason of a failed request (for example `fetch failed (ENOTFOUND)`)
+
 ### 0.1.8 (2026-12-20)
 - (backfisch88) Change: shortened the news list in `io-package.json`
 

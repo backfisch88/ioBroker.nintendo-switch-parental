@@ -2,7 +2,7 @@
 
 const { expect } = require('chai');
 const { NintendoAuth, AuthError, createLoginSession, parseRedirectLink } = require('../lib/auth');
-const { MoonApi, ApiError } = require('../lib/api');
+const { MoonApi, ApiError, errorText } = require('../lib/api');
 
 /**
  * @param {Array<{status?: number, body?: any}>} responses - Queued responses
@@ -271,5 +271,17 @@ describe('api', () => {
 			whitelistedApplicationList: [],
 			functionalRestrictionLevel: 'OLDER_TEENS',
 		});
+	});
+});
+
+describe('errorText', () => {
+	it('adds the reason of a failed fetch', () => {
+		const err = new TypeError('fetch failed', { cause: Object.assign(new Error('getaddrinfo'), { code: 'ENOTFOUND' }) });
+		expect(errorText(err)).to.equal('fetch failed (ENOTFOUND)');
+	});
+
+	it('keeps other messages unchanged', () => {
+		expect(errorText(new Error('HTTP 500'))).to.equal('HTTP 500');
+		expect(errorText('text')).to.equal('text');
 	});
 });

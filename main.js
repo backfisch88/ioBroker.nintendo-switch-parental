@@ -6,7 +6,7 @@
 
 const utils = require('@iobroker/adapter-core');
 const { NintendoAuth, AuthError, createLoginSession } = require('./lib/auth');
-const { MoonApi } = require('./lib/api');
+const { MoonApi, errorText } = require('./lib/api');
 const L = require('./lib/logic');
 const { RESTRICTION_LEVELS } = require('./lib/const');
 
@@ -444,7 +444,7 @@ class NintendoSwitchParental extends utils.Adapter {
 	 * @param {string} context - What failed
 	 */
 	handleError(err, context) {
-		const message = err instanceof Error ? err.message : String(err);
+		const message = errorText(err);
 		if (err instanceof AuthError && err.fatal) {
 			this.log.error(`${context}: ${message}. Please sign in again via the instance settings`);
 			this.pollingStopped = true;
