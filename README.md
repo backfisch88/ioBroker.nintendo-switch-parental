@@ -107,7 +107,8 @@ Every night shortly after midnight the adapter compares the rules at Nintendo wi
 
 ## Changelog
 
-### **WORK IN PROGRESS**
+### 0.1.9 (2026-12-30)
+- (backfisch88) Update: `@iobroker/adapter-core` 3.5.0
 - (backfisch88) Change: the log shows the reason of a failed request (for example `fetch failed (ENOTFOUND)`)
 
 ### 0.1.8 (2026-12-20)
