@@ -156,6 +156,6 @@ The cloud API and login flow follow [pynintendoparental](https://github.com/pant
 
 MIT License
 
-Copyright (c) 2026 Henrik Schönhofen (backfisch88) <henrik.schoenhofen@icloud.com>
+Copyright (c) 2026-2027 Henrik Schönhofen (backfisch88) <henrik.schoenhofen@icloud.com>
 
 See [LICENSE](LICENSE) for the full license text.
